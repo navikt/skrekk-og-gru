@@ -1,0 +1,8 @@
+body {
+    background: aqua;
+}
+
+#kafka-message {
+    width: 100%;
+    font-family: monospace;
+}

@@ -3,6 +3,7 @@ package nav.no.skrekkoggru
 import io.ktor.server.application.Application
 import io.ktor.server.cio.CIO
 import io.ktor.server.engine.embeddedServer
+import io.ktor.server.http.content.staticResources
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
@@ -16,6 +17,7 @@ val kafkaAdminklient = AdminClient.create(KafkaKonfigurasjon.default.adminConfig
 
 private fun Application.module() {
     routing {
+        staticResources("/" , "static")
         internalNaisRoutes()
     }
 }

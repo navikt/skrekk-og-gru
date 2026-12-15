@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skrekk og Gru!</title>
+    <link rel="stylesheet" href="style/base.css">
+</head>
+<body>
+<header><h1>Skrekk og gru</h1></header>
+<main>
+    <label for="kafka-message">Din favoritt-kafka-melding</label>
+    <textarea id="kafka-message" rows="15" placeholder='{"key": "value"}'></textarea>
+    <div id="kafka-status" role="alert"></div>
+    <button id="fire-away">Fire away</button>
+</main>
+<script>
+    const input = document.getElementById('kafka-message');
+    const status = document.getElementById('kafka-status');
+    const submit_button = document.getElementById('fire-away');
+
+    input.addEventListener('input', () => {
+        const raw = input.value.trim();
+        if (!raw) { status.textContent = ''; return; }
+        try {
+            JSON.parse(raw);
+            status.textContent = '✓ Valid JSON';
+            status.style.color = 'green';
+        } catch (e) {
+            status.textContent = '✗ ' + e.message; // includes line/col in modern browsers
+            status.style.color = 'crimson';
+        }
+    });
+
+    submit_button.addEventListener('click', async () => {
+        let obj;
+        try {
+            obj = JSON.parse(input.value);
+        } catch (e) {
+            status.textContent = 'Fix JSON errors first: ' + e.message;
+            return;
+        }
+        submit_button.disabled = true;
+        try {
+            const res = await fetch('/api/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(obj),
+            });
+            if (!res.ok) throw new Error('Server responded ' + res.status);
+            status.textContent = '✓ Submitted';
+        } catch (e) {
+            status.textContent = '✗ ' + e.message;
+            status.style.color = 'crimson';
+        } finally {
+            submit_button.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>
