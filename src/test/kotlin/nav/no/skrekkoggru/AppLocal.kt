@@ -8,9 +8,7 @@ import io.ktor.server.http.content.staticFiles
 import io.ktor.server.routing.routing
 
 private fun Application.module() {
-    val f = File("src/main/resources/static")
-    println(f.absoluteFile)
-    routing { staticFiles("/", f) }
+    routing { staticFiles("/", File("src/main/resources/static")) }
     setUpRoutes(object : Meldingstjeneste {
         override fun isHealthy(): Boolean {
             return true
