@@ -1,7 +1,6 @@
 package nav.no.skrekkoggru
 
 import io.ktor.server.application.Application
-import io.ktor.server.http.content.staticResources
 import io.ktor.server.routing.routing
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.route
@@ -12,7 +11,6 @@ import io.ktor.server.response.respond
 
 fun Application.setUpRoutes(meldingstjeneste: Meldingstjeneste) {
     routing {
-        staticResources("/", "static")
         internalNaisRoutes(meldingstjeneste)
         sendeMeldingRoutes()
     }
