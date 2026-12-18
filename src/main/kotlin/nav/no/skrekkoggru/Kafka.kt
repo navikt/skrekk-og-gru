@@ -3,10 +3,10 @@ package nav.no.skrekkoggru
 import org.apache.kafka.clients.admin.AdminClient
 import java.util.concurrent.TimeUnit
 
-val kafkaAdminklient = AdminClient.create(KafkaKonfigurasjon.default.adminConfig())
+class Kafka: Meldingstjeneste {
+    private val kafkaAdminklient = AdminClient.create(KafkaKonfigurasjon.default.adminConfig())
 
-class Kafka {
-    fun isHealthy(): Boolean {
+    override fun isHealthy(): Boolean {
         return try {
             kafkaAdminklient.listTopics()
                 .namesToListings()
