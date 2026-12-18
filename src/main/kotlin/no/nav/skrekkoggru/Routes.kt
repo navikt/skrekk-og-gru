@@ -1,5 +1,6 @@
-package nav.no.skrekkoggru
+package no.nav.skrekkoggru
 
+import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.Application
 import io.ktor.server.routing.routing
 import io.ktor.server.routing.Route
@@ -35,7 +36,7 @@ fun Route.internalNaisRoutes(meldingstjeneste: Meldingstjeneste) {
                 call.respondText("ALIVE")
             } else {
                 call.respond(
-                    io.ktor.http.HttpStatusCode.ServiceUnavailable, "Can't reach kafka, service is down"
+                    HttpStatusCode.ServiceUnavailable, "Can't reach kafka, service is down"
                 )
             }
         }

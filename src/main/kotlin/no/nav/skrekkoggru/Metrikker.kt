@@ -1,4 +1,4 @@
-package nav.no.skrekkoggru
+package no.nav.skrekkoggru
 
 import io.micrometer.prometheusmetrics.PrometheusConfig
 import io.micrometer.prometheusmetrics.PrometheusMeterRegistry

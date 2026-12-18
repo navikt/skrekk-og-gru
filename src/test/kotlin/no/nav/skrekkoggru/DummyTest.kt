@@ -1,4 +1,4 @@
-package nav.no.skrekkoggru
+package no.nav.skrekkoggru
 
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals

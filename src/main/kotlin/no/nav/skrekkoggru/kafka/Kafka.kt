@@ -1,5 +1,6 @@
 package nav.no.skrekkoggru
 
+import no.nav.skrekkoggru.Meldingstjeneste
 import org.apache.kafka.clients.admin.AdminClient
 import java.util.concurrent.TimeUnit
 

@@ -1,14 +1,19 @@
-package nav.no.skrekkoggru
+package no.nav.skrekkoggru
 
+import java.io.File
 import io.ktor.server.application.Application
 import io.ktor.server.cio.CIO
 import io.ktor.server.engine.embeddedServer
-import io.ktor.server.http.content.staticResources
+import io.ktor.server.http.content.staticFiles
 import io.ktor.server.routing.routing
 
 private fun Application.module() {
-    routing { staticResources("/", "static") }
-    setUpRoutes(Kafka())
+    routing { staticFiles("/", File("src/main/resources/static")) }
+    setUpRoutes(object : Meldingstjeneste {
+        override fun isHealthy(): Boolean {
+            return true
+        }
+    })
 }
 
 fun main() {
