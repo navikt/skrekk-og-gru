@@ -8,6 +8,7 @@ import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
+import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
 import org.apache.kafka.clients.admin.AdminClient
@@ -19,6 +20,15 @@ private fun Application.module() {
     routing {
         staticResources("/" , "static")
         internalNaisRoutes()
+        sendeMeldingRoutes()
+    }
+}
+
+private fun Route.sendeMeldingRoutes(){
+    route("api"){
+        post("/sendeMelding") {
+            call.respondText("Her burde vi nok ha implementert en kafka-integrasjon")
+        }
     }
 }
 
