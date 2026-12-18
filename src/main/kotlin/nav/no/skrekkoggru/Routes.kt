@@ -10,10 +10,10 @@ import io.ktor.server.routing.post
 import io.ktor.server.response.respondText
 import io.ktor.server.response.respond
 
-fun Application.setUpRoutes(kafka: Kafka) {
+fun Application.setUpRoutes(meldingstjeneste: Meldingstjeneste) {
     routing {
         staticResources("/", "static")
-        internalNaisRoutes(kafka)
+        internalNaisRoutes(meldingstjeneste)
         sendeMeldingRoutes()
     }
 }
@@ -27,13 +27,13 @@ fun Route.sendeMeldingRoutes() {
     }
 }
 
-fun Route.internalNaisRoutes(kafka: Kafka) {
+fun Route.internalNaisRoutes(meldingstjeneste: Meldingstjeneste) {
     route("internal") {
         get("/isAlive") {
             call.respondText("ALIVE")
         }
         get("/isReady") {
-            if (kafka.isHealthy()) {
+            if (meldingstjeneste.isHealthy()) {
                 call.respondText("ALIVE")
             } else {
                 call.respond(
