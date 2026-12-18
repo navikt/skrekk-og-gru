@@ -11,47 +11,37 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
-import org.apache.kafka.clients.admin.AdminClient
-import java.util.concurrent.TimeUnit
-
-val kafkaAdminklient = AdminClient.create(KafkaKonfigurasjon.default.adminConfig())
 
 private fun Application.module() {
+    val kafka = Kafka()
+
     routing {
-        staticResources("/" , "static")
-        internalNaisRoutes()
+        staticResources("/", "static")
+        internalNaisRoutes(kafka)
         sendeMeldingRoutes()
     }
 }
 
-private fun Route.sendeMeldingRoutes(){
-    route("api"){
+private fun Route.sendeMeldingRoutes() {
+    // todo: authenticate
+    route("api") {
         post("/sendeMelding") {
             call.respondText("Her burde vi nok ha implementert en kafka-integrasjon")
         }
     }
 }
 
-private fun Route.internalNaisRoutes() {
+private fun Route.internalNaisRoutes(kafka: Kafka) {
     route("internal") {
         get("/isAlive") {
             call.respondText("ALIVE")
         }
         get("/isReady") {
-            val kafkaHealthy = try {
-                kafkaAdminklient.listTopics()
-                    .namesToListings()
-                    .get(3, TimeUnit.SECONDS) != null
-            } catch (_: Exception) {
-                false
-            }
-
-            if (kafkaHealthy) {
+            if (kafka.isHealthy()) {
                 call.respondText("ALIVE")
             } else {
                 call.respond(
-                    io.ktor.http.HttpStatusCode.ServiceUnavailable,
-                    mapOf("status" to "DOWN", "kafka" to "unreachable")
+                    io.ktor.http.HttpStatusCode.ServiceUnavailable, "Can't reach kafka, service is down"
                 )
             }
         }
