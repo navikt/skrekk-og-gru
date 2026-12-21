@@ -11,6 +11,7 @@ val ktorVersion = "3.6.2"
 val prometheusVersion = "1.18.0"
 val logbackVersion = "1.6.8"
 val kafkaVersion = "4.4.0"
+val kotlinLoggingVersion = "3.0.5"
 
 dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test")
@@ -18,9 +19,12 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation("io.ktor:ktor-server-core:${ktorVersion}")
     implementation("io.ktor:ktor-server-cio:${ktorVersion}")
-    implementation("io.micrometer:micrometer-registry-prometheus:${prometheusVersion}")
-    implementation("ch.qos.logback:logback-classic:${logbackVersion}")
     implementation("org.apache.kafka:kafka-clients:${kafkaVersion}")
+
+    implementation("io.micrometer:micrometer-registry-prometheus:${prometheusVersion}")
+
+    implementation("io.github.microutils:kotlin-logging-jvm:${kotlinLoggingVersion}")
+    implementation("ch.qos.logback:logback-classic:${logbackVersion}")
 }
 
 java {

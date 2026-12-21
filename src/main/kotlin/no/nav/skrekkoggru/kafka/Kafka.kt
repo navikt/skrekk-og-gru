@@ -16,4 +16,8 @@ class Kafka: Meldingstjeneste {
             false
         }
     }
+
+    override fun send(melding: String) {
+        TODO("Not yet implemented")
+    }
 }

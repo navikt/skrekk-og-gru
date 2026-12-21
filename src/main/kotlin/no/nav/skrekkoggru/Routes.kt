@@ -2,6 +2,7 @@ package no.nav.skrekkoggru
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.Application
+import io.ktor.server.request.receiveText
 import io.ktor.server.routing.routing
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.route
@@ -9,19 +10,27 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.response.respondText
 import io.ktor.server.response.respond
+import mu.KotlinLogging
+import org.slf4j.MarkerFactory
+
+private val logger = KotlinLogging.logger {}
+private val teamLogs = MarkerFactory.getMarker("TEAM_LOGS")
 
 fun Application.setUpRoutes(meldingstjeneste: Meldingstjeneste) {
     routing {
         internalNaisRoutes(meldingstjeneste)
-        sendeMeldingRoutes()
+        sendeMeldingRoutes(meldingstjeneste)
     }
 }
 
-fun Route.sendeMeldingRoutes() {
+fun Route.sendeMeldingRoutes(meldingstjeneste: Meldingstjeneste) {
     // todo: authenticate
     route("api") {
         post("/sendeMelding") {
-            call.respondText("Her burde vi nok ha implementert en kafka-integrasjon")
+            val melding = call.receiveText()
+            logger.info(marker = teamLogs) { "poster melding til kafka: $melding" }
+            meldingstjeneste.send(melding)
+            call.respondText("Melding sendt til kafka")
         }
     }
 }
