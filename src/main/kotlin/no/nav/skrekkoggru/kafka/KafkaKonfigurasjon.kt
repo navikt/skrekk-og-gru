@@ -5,7 +5,8 @@ import org.apache.kafka.clients.consumer.ConsumerConfig
 import org.apache.kafka.clients.producer.ProducerConfig
 import org.apache.kafka.common.config.SslConfigs
 import org.apache.kafka.common.security.auth.SecurityProtocol
-import java.util.Properties
+import org.apache.kafka.common.serialization.StringSerializer
+import java.util.*
 
 class KafkaKonfigurasjon(
     private val brokers: List<String>,
@@ -33,6 +34,8 @@ class KafkaKonfigurasjon(
         put(ProducerConfig.ACKS_CONFIG, "all")
         put(ProducerConfig.LINGER_MS_CONFIG, "0")
         put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, "1")
+        put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer::class.java.getName())
+        put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer::class.java.getName())
     }
 
     fun consumerConfig(groupId: String) = Properties().apply {
