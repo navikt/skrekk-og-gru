@@ -42,7 +42,7 @@ fun Route.internalNaisRoutes(meldingstjeneste: Meldingstjeneste) {
         }
         get("/isReady") {
             if (meldingstjeneste.isHealthy()) {
-                call.respondText("ALIVE")
+                call.respondText("READY")
             } else {
                 call.respond(
                     HttpStatusCode.ServiceUnavailable, "Can't reach kafka, service is down"
