@@ -21,6 +21,6 @@ class Kafka: Meldingstjeneste {
     }
 
     override fun send(melding: String) {
-        producer.send(ProducerRecord("skatt-og-trekk", melding)).get()
+        producer.send(ProducerRecord("skatt-og-trekk.skatt-og-trekk", melding)).get()
     }
 }
