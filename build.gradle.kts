@@ -12,6 +12,7 @@ val prometheusVersion = "1.18.0"
 val logbackVersion = "1.6.8"
 val kafkaVersion = "4.4.0"
 val kotlinLoggingVersion = "3.0.5"
+val logstashVersion = "9.0"
 
 dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test")
@@ -25,6 +26,7 @@ dependencies {
 
     implementation("io.github.microutils:kotlin-logging-jvm:${kotlinLoggingVersion}")
     implementation("ch.qos.logback:logback-classic:${logbackVersion}")
+    runtimeOnly("net.logstash.logback:logstash-logback-encoder:${logstashVersion}")
 }
 
 java {
