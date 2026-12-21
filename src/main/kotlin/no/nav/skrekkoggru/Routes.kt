@@ -26,7 +26,7 @@ fun Application.setUpRoutes(meldingstjeneste: Meldingstjeneste) {
 fun Route.sendeMeldingRoutes(meldingstjeneste: Meldingstjeneste) {
     // todo: authenticate
     route("api") {
-        post("/sendeMelding") {
+        post("/send") {
             logger.info { "Poster melding til kafka" }
             val melding = call.receiveText()
             logger.info(marker = teamLogs) { "Poster melding til kafka: $melding" }
