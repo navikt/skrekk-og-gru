@@ -27,8 +27,9 @@ fun Route.sendeMeldingRoutes(meldingstjeneste: Meldingstjeneste) {
     // todo: authenticate
     route("api") {
         post("/sendeMelding") {
+            logger.info { "Poster melding til kafka" }
             val melding = call.receiveText()
-            logger.info(marker = teamLogs) { "poster melding til kafka: $melding" }
+            logger.info(marker = teamLogs) { "Poster melding til kafka: $melding" }
             meldingstjeneste.send(melding)
             call.respondText("Melding sendt til kafka")
         }
