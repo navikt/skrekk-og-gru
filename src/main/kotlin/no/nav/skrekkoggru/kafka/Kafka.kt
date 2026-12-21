@@ -2,14 +2,17 @@ package no.nav.skrekkoggru.kafka
 
 import no.nav.skrekkoggru.Meldingstjeneste
 import org.apache.kafka.clients.admin.AdminClient
+import org.apache.kafka.clients.producer.KafkaProducer
+import org.apache.kafka.clients.producer.ProducerRecord
 import java.util.concurrent.TimeUnit
 
 class Kafka: Meldingstjeneste {
-    private val kafkaAdminklient = AdminClient.create(KafkaKonfigurasjon.default.adminConfig())
+    private val admin = AdminClient.create(KafkaKonfigurasjon.default.adminConfig())
+    private val producer = KafkaProducer<String, String>(KafkaKonfigurasjon.default.producerConfig())
 
     override fun isHealthy(): Boolean {
         return try {
-            kafkaAdminklient.listTopics()
+            admin.listTopics()
                 .namesToListings()
                 .get(3, TimeUnit.SECONDS) != null
         } catch (_: Exception) {
@@ -18,6 +21,6 @@ class Kafka: Meldingstjeneste {
     }
 
     override fun send(melding: String) {
-        TODO("Not yet implemented")
+        producer.send(ProducerRecord("skatt-og-trekk", melding))
     }
 }
