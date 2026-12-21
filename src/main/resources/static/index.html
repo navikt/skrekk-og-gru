@@ -52,7 +52,7 @@
         }
         submit_button.disabled = true;
         try {
-            const res = await fetch('/api/sendeMelding', {
+            const res = await fetch('/api/ikkeSendeMelding', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(obj),
