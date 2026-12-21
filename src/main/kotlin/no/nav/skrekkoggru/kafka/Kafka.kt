@@ -1,4 +1,4 @@
-package nav.no.skrekkoggru
+package no.nav.skrekkoggru.kafka
 
 import no.nav.skrekkoggru.Meldingstjeneste
 import org.apache.kafka.clients.admin.AdminClient

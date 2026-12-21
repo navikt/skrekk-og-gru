@@ -5,7 +5,7 @@ import io.ktor.server.cio.CIO
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.http.content.staticResources
 import io.ktor.server.routing.routing
-import nav.no.skrekkoggru.Kafka
+import no.nav.skrekkoggru.kafka.Kafka
 
 private fun Application.module() {
     routing { staticResources("/", "static") }
